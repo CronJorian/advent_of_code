@@ -51,7 +51,9 @@ def getPassword(seed: str, start: int, length: int) -> str:
         generatorSlice += window
 
     offset = startN * (startN + 1) / 2 + len(seed)
-    relativeStart = int(start - offset - 3)
+    relativeStart = int(
+        start - offset - 3
+    )  # unknown why it is -3 and not -1 or -2 (as counting starts with 1)
     return generatorSlice[relativeStart : relativeStart + length]
 
 
